@@ -16,7 +16,13 @@ async def get_items():
         resp.raise_for_status()
         data = resp.json()
 
-        return jsonify(data), 200
+        filtered = [
+            item
+            for item in data["Results"]
+            if item["GroupName"] == "Active Safety System"
+        ]
+
+        return jsonify(filtered), 200
 
     except httpx.HTTPStatusError as http_err:
         return jsonify({"error": str(http_err)}), resp.status_code
